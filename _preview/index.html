@@ -294,9 +294,10 @@
   .copy-btn:hover{border-color:var(--gold);color:var(--ink);background:#fff}
   .copy-btn.done{background:var(--sage-soft);border-color:var(--sage);color:#43543B}
   .rcard-body{padding:18px;font-family:var(--serif);font-size:14px;color:var(--ink-2);line-height:1.95}
+  @media(min-width:760px){.rcard-body{padding:24px 28px}}
 
   /* letter */
-  .letter-inner{border-left:2px solid rgba(154,123,86,.25);padding-left:16px}
+  .letter-inner{border-left:2px solid rgba(154,123,86,.25);padding-left:16px;max-width:74ch}
   .letter-inner .to{font-size:15px;color:var(--ink);margin-bottom:14px}
   .letter-inner p{margin-bottom:13px;text-align:justify;word-break:keep-all}
   .letter-inner .sig{text-align:right;color:var(--ink-soft);font-size:12.5px;margin-top:18px;line-height:1.7}
@@ -1115,7 +1116,7 @@
     var bridge = emo.bridge.map(function(l){ return fmt(l, map); }).join("\n");
 
     var lyricsText = "[1절]\n" + verse + "\n\n[후렴]\n" + chorus + "\n\n[브릿지]\n" + bridge + "\n\n[아웃트로]\n" +
-      "Happily ever, " + n + "의 계절\n" + scent.lyricImg[2] + "에 향을 접어 두고\n" + "…happily ever after";
+      "Happily ever, " + n + "의 계절\n" + scent.lyricImg[2] + " 곁에 마음을 접어 두고\n" + "…happily ever after";
 
     var sunoText = "[Style]\n" + scent.styleEn + ", " + emo.moodEn + "\n" +
       "Korean female vocal, breathy and intimate · felt piano, nylon guitar, soft strings swell in chorus · lo-fi vinyl warmth · 72 BPM · 58-62 seconds · hopeful ending\n\n" +
