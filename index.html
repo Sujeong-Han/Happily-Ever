@@ -1014,6 +1014,21 @@
     return s.replace(/\{(\w+)\}/g, function(_, k){ return map[k] !== undefined ? map[k] : ""; });
   }
 
+  /* 받침에 따라 조사를 고릅니다 */
+  function josa(word, withBatchim, withoutBatchim){
+    var w = String(word).trim();
+    if (!w) return withoutBatchim;
+    var ch = w.charCodeAt(w.length - 1);
+    if (ch < 0xAC00 || ch > 0xD7A3) return withoutBatchim;
+    return ((ch - 0xAC00) % 28 === 0) ? withoutBatchim : withBatchim;
+  }
+
+  function dedupe(arr){
+    var out = [];
+    arr.forEach(function(v){ if (out.indexOf(v) === -1) out.push(v); });
+    return out;
+  }
+
   /* ---------------- 처방 생성 ---------------- */
   function buildPrescription(input){
     var scent = SCENTS[input.scent] || SCENTS.woody;
@@ -1036,20 +1051,25 @@
     if (/숲|비|산/.test(input.story)) { base[1] = "오크모스"; }
     if (/바다|여름/.test(input.story)) { top[1] = "베르가못"; mid[0] = "녹차"; }
 
+    top = dedupe(top); mid = dedupe(mid); base = dedupe(base);
+
     var noteWord = scent.noteWord;
     if (base.indexOf(noteWord) === -1) noteWord = base[0];
 
     /* 조향 레터 */
     var p1 = n + "님께,";
     var p2 = "사연을 읽고 한참 앉아 있었습니다. “" + frag + "” — 이 문장에서 " + emo.phrase + "이 느껴졌어요.";
-    var p3 = "이 사연에 어울리는 챕터는 《" + chapterNo + " " + chapterTitle + "》입니다. " + scent.topLine + " " + scent.midLine + " " + scent.baseLine;
-    var p4 = "그래서 이 향의 중심에는 " + scent.image + "의 온도를 두었습니다. 뿌리고 3분쯤 지나면 " + top[0] + "이 먼저 인사하고, 20분이 지나면 " + mid[0] + "이, 한 시간 뒤에는 " + base[0] + "이 조용히 남습니다.";
+    var p3 = "이 사연에 어울리는 챕터는 " + chapterNo + " 《" + chapterTitle + "》입니다. " + scent.topLine + " " + scent.midLine + " " + scent.baseLine;
+    var p4 = "그래서 이 향의 중심에는 " + scent.image + "의 온도를 두었습니다. 뿌리고 3분쯤 지나면 " +
+      top[0] + josa(top[0],"이","가") + " 먼저 인사하고, 20분이 지나면 " +
+      mid[0] + josa(mid[0],"이","가") + ", 한 시간 뒤에는 " +
+      base[0] + josa(base[0],"이","가") + " 조용히 남습니다.";
     var p5 = emo.letterOpen;
     var p6 = bookLine
-      ? "좋아하는 문장 “" + bookLine + "”은 이 향의 두 번째 페이지에 옮겨 적었습니다. 읽을 때마다 그 문장이 조금씩 다른 온도로 다가오는 걸 느끼실 거예요."
+      ? "“" + bookLine + "”이라는 문장을 이 향의 두 번째 페이지에 옮겨 적었습니다. 읽을 때마다 그 문장이 조금씩 다른 온도로 다가오는 걸 느끼실 거예요."
       : "그날의 장면을 한 줄로 적어 두었습니다. 향을 맡을 때마다 그 줄이 먼저 떠오르도록 설계했어요.";
     var p7 = dateLine
-      ? "기념일 " + dateLine + "은 병뚜껑 안쪽에 작게 새겨 두었습니다. 뚜껑을 열 때마다 그날이 먼저 열립니다."
+      ? "병뚜껑 안쪽에는 기념일을 작게 새겨 두었습니다. " + dateLine + " — 뚜껑을 열 때마다 그날이 먼저 열립니다."
       : "병뚜껑 안쪽에는 이 사연의 첫 문장을 작게 새겨 두었습니다. 뚜껑을 열 때마다 그날이 먼저 열립니다.";
     var p8 = emo.letterClose;
 
