@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Happily Ever · 사연 조향 &amp; 1분 노래 스튜디오</title>
-<meta name="description" content="문장을 조향하고, 기억을 노래로 남깁니다. 사연을 들려주면 조향 레터·1분 노래 가사·릴스 대본을 만들어 드립니다. 해필리에벌(Happily Ever) 무료 체험 스튜디오." />
-<meta property="og:title" content="Happily Ever · 사연 조향 &amp; 1분 노래 스튜디오" />
+<title>Happily Ever · 사연 조향 아틀리에</title>
+<meta name="description" content="문장을 조향하고, 기억을 향으로 남깁니다. 사연을 들려주면 조향 레터와 그 향의 잔잔한 멜로디를 만들어 드립니다. 해필리에벌(Happily Ever) 무료 체험 스튜디오." />
+<meta property="og:title" content="Happily Ever · 사연 조향 아틀리에" />
 <meta property="og:description" content="결혼식 혼인서약서 대신 쓴 편지에서 태어난 향. 사연을 들려주세요." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -318,23 +318,34 @@
   }
   .chip.lead{background:var(--ink);color:#FBF7F0;border-color:var(--ink)}
 
-  /* lyrics */
-  .lyr{white-space:pre-wrap;font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--ink-2)}
-  .lyr-head{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;text-transform:uppercase}
-  .prompt{
-    margin-top:16px;padding:13px 14px;border:1px dashed rgba(154,123,86,.45);border-radius:6px;
-    background:#FBF6EC;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:11.5px;line-height:1.75;color:#4A453D;white-space:pre-wrap;word-break:break-word;
+  /* melody player */
+  .melody{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 18px 18px;border-top:1px solid #EFE7D9;
+    background:linear-gradient(180deg,rgba(250,246,238,.35),rgba(244,238,228,.78));
   }
-
-  /* reels table */
-  .cuts{display:grid;gap:0;border-top:1px solid #EFE7D9}
-  .cut{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #F3ECDF;align-items:start}
-  .cut .t{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.04em;padding-top:2px}
-  .cut b{display:block;font-family:var(--sans);font-size:12.5px;font-weight:500;margin-bottom:3px;color:var(--ink)}
-  .cut span{font-size:12.5px;color:var(--ink-soft);line-height:1.7;font-family:var(--sans)}
-  .cut em{font-style:normal;display:block;margin-top:4px;font-family:var(--serif);color:var(--ink-2);font-size:12.5px}
-  .tip{margin-top:14px;font-size:11.5px;color:var(--ink-soft);font-family:var(--sans);line-height:1.75}
+  @media(min-width:760px){.melody{padding:18px 28px 20px}}
+  .melody-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(154,123,86,.55);background:#FFFCF4;color:var(--gold);
+    display:grid;place-items:center;font-size:11px;line-height:1;padding-left:2px;
+    transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease;
+  }
+  .melody-btn:hover{background:#F6EEDF;transform:translateY(-1px)}
+  .melody-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F8F1E4;padding-left:0}
+  .melody-main{flex:1;min-width:0}
+  .melody-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:4px}
+  .melody-kick{font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+  .melody-name{font-family:var(--serif);font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .melody-bar{position:relative;height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+  .melody-track{position:absolute;left:0;right:0;height:2px;background:#E7DCCB;border-radius:99px}
+  .melody-fill{position:absolute;left:0;height:2px;width:0;background:var(--gold);border-radius:99px}
+  .melody-knob{
+    position:absolute;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold);
+    transform:translateX(-50%);box-shadow:0 0 0 3px rgba(154,123,86,.12);opacity:0;transition:opacity .2s ease;
+  }
+  .melody:hover .melody-knob,.melody[data-playing="1"] .melody-knob{opacity:1}
+  .melody-time{display:flex;justify-content:space-between;margin-top:1px;font-size:10px;color:#A79C8B;font-variant-numeric:tabular-nums}
 
   /* CTA block */
   .cta-block{
@@ -444,8 +455,8 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">도서조향 아틀리에 · Seoul &amp; Goseong</span>
-      <h1>문장을 조향하고,<br /><em>기억을 노래로</em> 남깁니다</h1>
-      <p class="hero-lead">결혼식 혼인서약서 대신 쓴 편지에서 태어난 향, <b>Chapter 01. Happily Ever</b>.<br />당신의 사연을 들려주시면 그 문장에 어울리는 향과 1분짜리 노래를 지어 드립니다.</p>
+      <h1>문장을 조향하고,<br /><em>기억을 향으로</em> 남깁니다</h1>
+      <p class="hero-lead">결혼식 혼인서약서 대신 쓴 편지에서 태어난 향, <b>Chapter 01. Happily Ever</b>.<br />당신의 사연을 들려주시면 그 문장에 어울리는 향과, 그 향의 잔잔한 멜로디를 지어 드립니다.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#studio">✉️ 내 사연으로 처방 받기</a>
         <a class="btn btn-ghost" href="#story">Chapter 01 이야기</a>
@@ -488,8 +499,8 @@
 <div class="strip">
   <div class="wrap strip-in">
     <div class="strip-item"><b>사연 → 향</b>문장에서 감정과 이미지를 읽어 노트를 짭니다</div>
-    <div class="strip-item"><b>향 → 노래</b>1절과 후렴이 있는 1분 가사 + Suno 프롬프트</div>
-    <div class="strip-item"><b>노래 → 릴스</b>5컷 촬영·자막 대본까지 한 번에</div>
+    <div class="strip-item"><b>향 → 레터</b>챕터명과 탑·미들·베이스 노트, 편지 한 장</div>
+    <div class="strip-item"><b>향 → 멜로디</b>고른 향에 어울리는 잔잔한 연주가 흐릅니다</div>
     <div class="strip-item"><b>시향 → 본품</b>책갈피 시향 샘플로 먼저 만져 보세요</div>
   </div>
 </div>
@@ -515,7 +526,7 @@
           <li><i>✦</i><span><b>도서조향</b> — 책의 문장, 편지의 문장에서 정서를 읽고 향의 구조(탑·미들·베이스)로 옮기는 작업입니다.</span></li>
           <li><i>✦</i><span><b>사연 접수</b> — 이름, 기념일, 좋아하는 책 문장, 그날의 장면을 받습니다.</span></li>
           <li><i>✦</i><span><b>조향 레터</b> — 추천 챕터명과 노트, 그리고 그 향을 설명하는 편지를 써 드립니다.</span></li>
-          <li><i>✦</i><span><b>1분 노래</b> — 사연을 1절과 후렴의 가사로 옮기고, Suno AI로 바로 만들 수 있는 프롬프트를 함께 드립니다.</span></li>
+          <li><i>✦</i><span><b>향의 멜로디</b> — 고른 향의 분위기에 맞춰 만든 잔잔한 인스트루멘탈 연주를 레터와 함께 들려 드립니다.</span></li>
           <li><i>✦</i><span><b>책갈피 시향지</b> — 완성된 향은 책갈피 모양 시향지에 담아 보내 드립니다. 책 사이에 끼워 두면 읽을 때마다 그날이 돌아옵니다.</span></li>
         </ul>
         <div class="hero-meta" style="margin-top:18px">
@@ -531,7 +542,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">How it works</span>
-      <h2>세 걸음이면, 당신만의 향과 노래가 됩니다</h2>
+      <h2>세 걸음이면, 당신만의 향과 멜로디가 됩니다</h2>
     </div>
     <div class="journey">
       <div class="jcard reveal">
@@ -542,14 +553,14 @@
       </div>
       <div class="jcard reveal">
         <div class="jnum">02</div>
-        <h3>조향 레터 &amp; 1분 노래</h3>
-        <p>추천 챕터명과 탑·미들·베이스 노트, 맞춤 편지 전문, 그리고 1절+후렴 가사와 Suno 프롬프트를 드립니다.</p>
+        <h3>조향 레터 &amp; 향의 멜로디</h3>
+        <p>추천 챕터명과 탑·미들·베이스 노트, 맞춤 편지 전문, 그리고 그 향에 어울리는 잔잔한 연주를 함께 드립니다.</p>
         <small>Step 2 · 즉시 생성</small>
       </div>
       <div class="jcard reveal">
         <div class="jnum">03</div>
-        <h3>시향 샘플 &amp; 완성본</h3>
-        <p>책갈피 시향 샘플을 신청하거나, 노래와 릴스 완성본 제작을 의뢰하세요. 결과는 인스타 DM으로 바로 이어집니다.</p>
+        <h3>시향 샘플 &amp; 본품</h3>
+        <p>책갈피 시향 샘플을 신청하고 Chapter 01 본품 출시 소식을 받아 보세요. 신청은 인스타 DM으로 바로 이어집니다.</p>
         <small>Step 3 · 신청</small>
       </div>
     </div>
@@ -661,36 +672,24 @@
           <div class="pyramid" id="rPyramid"></div>
           <div class="letter-inner" id="rLetter"></div>
         </div>
-      </article>
-
-      <!-- 노래 -->
-      <article class="rcard">
-        <div class="rcard-head">
-          <h3><i>🎵</i><span>1분 맞춤 노래<span class="kick">Lyrics &amp; Suno Prompt</span></span></h3>
-          <button class="copy-btn" type="button" data-copy="lyrics">⧉ 가사 복사</button>
-        </div>
-        <div class="rcard-body">
-          <div class="lyr-head">Lyrics · 1절 / 후렴 / 브릿지</div>
-          <div class="lyr" id="rLyrics"></div>
-          <div class="lyr-head" style="margin-top:18px">Suno AI Prompt · 붙여넣기용</div>
-          <div class="prompt" id="rSuno"></div>
-          <div style="margin-top:10px;display:flex;justify-content:flex-end">
-            <button class="copy-btn" type="button" data-copy="suno">⧉ Suno 프롬프트 복사</button>
+        <div class="melody" id="melodyBox" data-playing="0">
+          <button class="melody-btn" type="button" id="melodyBtn" aria-label="이 향기의 멜로디 재생" aria-pressed="false"><span id="melodyIcon">▶</span></button>
+          <div class="melody-main">
+            <div class="melody-top">
+              <span class="melody-kick">♪ 이 향기의 멜로디 듣기</span>
+              <span class="melody-name" id="melodyName">Winter Musk · 펠트 피아노와 첼로</span>
+            </div>
+            <div class="melody-bar" id="melodyBar" role="progressbar" aria-label="멜로디 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="melody-track"></span>
+              <span class="melody-fill" id="melodyFill"></span>
+              <span class="melody-knob" id="melodyKnob"></span>
+            </div>
+            <div class="melody-time"><span id="melodyCur">0:00</span><span id="melodyDur">1:14</span></div>
           </div>
+          <audio id="melodyAudio" preload="none" loop></audio>
         </div>
       </article>
 
-      <!-- 릴스 -->
-      <article class="rcard">
-        <div class="rcard-head">
-          <h3><i>🎬</i><span>인스타 릴스 대본<span class="kick">5 Cuts Script</span></span></h3>
-          <button class="copy-btn" type="button" data-copy="reels">⧉ 대본 복사</button>
-        </div>
-        <div class="rcard-body">
-          <div class="cuts" id="rCuts"></div>
-          <p class="tip" id="rTip"></p>
-        </div>
-      </article>
     </div>
 
     <!-- CTA -->
@@ -700,12 +699,12 @@
       <p>지금 처방한 사연 요약과 추천 향 노트가 신청 메시지에 자동으로 담깁니다. 복사해서 <b>@hosudaeng.zip</b> DM으로 보내 주세요.</p>
       <div class="cta-btns">
         <button class="cta-btn" type="button" data-cta="sample">
-          <b>✉️ 책갈피 시향 샘플 · 출시 알림 신청하기</b>
+          <b>✉️ 책갈피 시향 샘플 신청하기</b>
           <small>무료 · 순차 발송 안내</small>
         </button>
-        <button class="cta-btn" type="button" data-cta="song">
-          <b>🎵 1분 노래 + 릴스 완성본 제작 의뢰 (9,900원~)</b>
-          <small>가사·보컬·릴스 컷 구성 포함</small>
+        <button class="cta-btn" type="button" data-cta="launch">
+          <b>🌿 Chapter 01 · 본품 출시 알림 받기</b>
+          <small>출시되면 가장 먼저 안내드려요</small>
         </button>
       </div>
     </div>
@@ -725,7 +724,7 @@
         <ul class="about-list">
           <li><i>✦</i><span>브이로그 · 인스타그램 <b>@hosudaeng.zip</b></span></li>
           <li><i>✦</i><span>블로그 <b>Dear My Daily</b></span></li>
-          <li><i>✦</i><span>Happily Ever — 사연 조향 · 1분 노래 스튜디오</span></li>
+          <li><i>✦</i><span>Happily Ever — 사연 조향 아틀리에</span></li>
         </ul>
       </div>
       <div class="about-card reveal">
@@ -734,7 +733,7 @@
         <ul class="about-list">
           <li><i>①</i><span>사연 접수 → 조향 레터 전달 <b>(지금 바로 가능)</b></span></li>
           <li><i>②</i><span>책갈피 시향 샘플 택배 발송 <b>(신청 접수 중)</b></span></li>
-          <li><i>③</i><span>본품 + 1분 노래 QR 구매 전환 <b>(준비 중)</b></span></li>
+          <li><i>③</i><span>본품 · 향의 멜로디 QR 동봉 <b>(준비 중)</b></span></li>
         </ul>
         <div class="hero-actions" style="margin-top:18px">
           <a class="btn btn-ghost" href="https://instagram.com/hosudaeng.zip" target="_blank" rel="noopener">@hosudaeng.zip DM 보내기</a>
@@ -748,7 +747,7 @@
   <div class="wrap foot">
     <div>
       <b>Happily Ever</b>
-      <p style="font-size:11.5px;margin-top:4px">사연 조향 &amp; 1분 노래 스튜디오 · 해필리에벌</p>
+      <p style="font-size:11.5px;margin-top:4px">사연 조향 아틀리에 · 해필리에벌</p>
     </div>
     <p class="fine">이 페이지는 조향 처방을 미리 체험하는 무료 스튜디오입니다. 실제 향 제품의 판매·배송 일정은 인스타그램 DM으로 안내드립니다. 입력하신 사연은 서버로 전송되지 않고 브라우저에서만 사용됩니다.<br />© 2026 Happily Ever · 한수정</p>
   </div>
@@ -792,8 +791,7 @@
       image:"낡은 나무 책상, 무릎 위의 담요, 식어 가는 차 한 잔",
       chapter:"겨울밤의 온기",
       noteWord:"샌달우드",
-      lyricImg:["담요 끝자락","식어 가는 찻잔","나무 책상의 온도"],
-      styleEn:"warm woody musk, sandalwood and soft iris",
+      mel:{ file:"woody-musk.mp3", title:"Winter Musk", sub:"펠트 피아노와 첼로", len:74 },
       color:"#9A7B56"
     },
     floral: {
@@ -810,8 +808,7 @@
       image:"혼인서약서 위의 손, 창가의 봄 햇살, 웨딩부케",
       chapter:"첫 문장의 설렘",
       noteWord:"화이트 플로럴",
-      lyricImg:["봉투를 뜯던 손끝","창가의 봄 햇살","하얀 부케의 향"],
-      styleEn:"soft white floral, neroli, jasmine and white musk",
+      mel:{ file:"white-floral.mp3", title:"White Floral", sub:"어쿠스틱 피아노와 하프", len:70 },
       color:"#CBA6A9"
     },
     citrus: {
@@ -828,8 +825,7 @@
       image:"아침 창가, 방금 산 책, 맑게 갠 공기",
       chapter:"맑은 아침의 문장",
       noteWord:"베르가못",
-      lyricImg:["아침 창가의 빛","새 책의 첫 장","맑게 갠 목소리"],
-      styleEn:"bright citrus green, lemon, green tea and clean musk",
+      mel:{ file:"citrus-green.mp3", title:"Citrus Green", sub:"어쿠스틱 기타와 피아노", len:72 },
       color:"#A9BE86"
     },
     forest: {
@@ -846,8 +842,7 @@
       image:"비 그친 숲길, 젖은 흙, 창틀에 맺힌 물방울",
       chapter:"비 온 뒤의 문장",
       noteWord:"베티버",
-      lyricImg:["비 그친 창틀","젖은 흙의 냄새","이끼 위의 발소리"],
-      styleEn:"calm forest herbal, lavender, clary sage and vetiver",
+      mel:{ file:"rain-forest.mp3", title:"Rain Forest", sub:"앰비언트 피아노", len:68 },
       color:"#8FA18B"
     }
   };
@@ -860,11 +855,6 @@
       chapter:"100일의 기차",
       letterOpen:"기다림은 비어 있는 시간이 아니라, 마음이 천천히 익는 시간이더라고요.",
       letterClose:"오늘 밤엔 그 기다림에게도 향을 하나 남겨 주세요. 멀리 있어도 같은 냄새를 기억하면 덜 멀어집니다.",
-      verse:["{n}, 네 이름을 부르면","{i0}이 떠올라","오늘도 한 장 접어 두는 마음","{i1} 위에 네가 앉아"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","멀리 있어도 같은 별을 보고 있어","우리 이야기는 계속될 거야"],
-      bridge:["기차가 떠난 자리에 향을 심어 두면","다음 계절에도 너를 만날 수 있어"],
-      moodEn:"tender longing, warm and hopeful",
-      reelHook:"100일을 기다린 사람의 편지가 향이 되었습니다"
     },
     vow: {
       key:"vow",
@@ -873,24 +863,14 @@
       chapter:"혼인서약서 대신 쓴 문장",
       letterOpen:"정해진 서약 대신 자기 문장으로 약속했다는 건, 그 말을 평생 스스로에게 다시 읽겠다는 뜻이더라고요.",
       letterClose:"봉투를 다시 접어 두듯, 이 향도 서랍 가장 안쪽에 두고 싶어집니다. 꺼낼 때마다 그날의 목소리가 날 거예요.",
-      verse:["{n}, 그날의 봉투를 열면","{i0} 위에 앉은 햇살","서약서 대신 남긴 문장이","아직 우리를 데우고 있어"],
-      chorus:["Happily ever, 그날의 약속","{w} 향이 번지면","말로 다 하지 못한 마음들이","노래가 되어 너에게 갈 거야"],
-      bridge:["한 장의 편지가 향이 되고","한 줄의 약속이 노래가 되어"],
-      moodEn:"romantic vow, cinematic wedding warmth",
-      reelHook:"혼인서약서 대신 쓴 편지가 향이 되었습니다"
     },
     longing: {
       key:"longing",
       label:"그리움",
       phrase:"이름을 부르고 싶은 그리움",
       chapter:"보고 싶다는 문장",
-      letterOpen:"보고 싶다는 말은 늘 목 끝에서 접혀요. 그래서 편지가 되고, 향이 되고, 노래가 됩니다.",
+      letterOpen:"보고 싶다는 말은 늘 목 끝에서 접혀요. 그래서 편지가 되고, 향이 되고, 한 줄의 멜로디가 됩니다.",
       letterClose:"이 향을 한 번 뿌리고 나면, 그리움이 조금은 견딜 만한 온도가 될 거예요.",
-      verse:["{n}, 보고 싶다는 말 대신","{i0}에 손을 얹어","오늘의 하루를 한 줄로 접어","너에게 보내 두었어"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","닿지 않아도 같은 공기를 마시니까","우리 이야기는 계속될 거야"],
-      bridge:["말하지 못한 문장들이","향이 되어 너에게 갈 거야"],
-      moodEn:"intimate longing, soft and aching",
-      reelHook:"보고 싶다는 말이 향이 되었습니다"
     },
     comfort: {
       key:"comfort",
@@ -898,12 +878,7 @@
       phrase:"조용히 곁에 있어 주는 마음",
       chapter:"힘든 날의 문장",
       letterOpen:"스스로를 위로하는 문장을 가진 사람은 이미 자기 안에 작은 방 하나를 가진 셈이에요. 거기서 잠깐 쉬어도 괜찮습니다.",
-      letterClose:"오늘은 잘하고 있다는 말을, 향과 노래로 대신 남겨 둡니다.",
-      verse:["{n}, 힘든 날의 너에게","{i0}처럼 조용히 앉아","아무 말 없이 곁에 있어 주는 것","그게 내가 할 수 있는 사랑"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","괜찮아, 라고 말해 주는 공기","우리 이야기는 계속될 거야"],
-      bridge:["넘어진 페이지 위에도","다음 문장은 남아 있어"],
-      moodEn:"gentle comforting ballad, warm and steady",
-      reelHook:"힘든 날 다시 펴는 책의 한 문장이 향이 되었습니다"
+      letterClose:"오늘은 잘하고 있다는 말을, 향과 멜로디로 대신 남겨 둡니다.",
     },
     flutter: {
       key:"flutter",
@@ -912,11 +887,6 @@
       chapter:"첫 문장의 설렘",
       letterOpen:"처음의 떨림은 한 번뿐인 줄 알았는데, 같은 사람에게서 몇 번이고 다시 시작되더라고요.",
       letterClose:"이 향을 맡을 때마다 그날의 심장 소리가 한 박자 빨라지면 좋겠습니다.",
-      verse:["{n}, 처음 너를 본 날처럼","{i0}이 반짝이고","아직 이름도 모르던 떨림이","오늘도 나를 두드려"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","몇 번이고 다시 시작되는 설렘","우리 이야기는 계속될 거야"],
-      bridge:["봉투를 뜯기 전의 그 떨림","아직 우리 안에 남아 있어"],
-      moodEn:"bright romantic flutter, light and lifted",
-      reelHook:"처음 봉투를 뜯던 떨림이 향이 되었습니다"
     },
     family: {
       key:"family",
@@ -925,11 +895,6 @@
       chapter:"우리가 나눈 저녁들",
       letterOpen:"가족이란 결국 같이 먹은 저녁의 수만큼 쌓이는 마음인 것 같습니다.",
       letterClose:"오늘 저녁엔 그 사람에게 향 하나를 먼저 맡아 보라고 해 주세요.",
-      verse:["{n}, 우리가 나눈 저녁들","{i0}에 남아 있고","말하지 않아도 알던 마음이","식탁 위에 놓여 있어"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","떠난 자리까지 따뜻해지는 식탁","우리 이야기는 계속될 거야"],
-      bridge:["손끝에 남은 온도가","향으로 오래 남도록"],
-      moodEn:"warm family warmth, nostalgic and kind",
-      reelHook:"우리가 나눈 저녁들이 향이 되었습니다"
     },
     book: {
       key:"book",
@@ -938,11 +903,6 @@
       chapter:"책갈피 사이의 문장",
       letterOpen:"다시 펴는 책에는 늘 같은 문장이 다른 온도로 다가옵니다. 그게 책이 살아 있다는 증거겠죠.",
       letterClose:"이 향을 책갈피에 한 번, 손목에 한 번. 읽다가 잠깐 쉬어 가시길 바랍니다.",
-      verse:["{n}, 다시 펴는 그 책의","{i0} 같은 문장 하나","넘어간 페이지 사이에","오늘의 내가 서 있어"],
-      chorus:["Happily ever, {n}의 밤","{w} 향이 번지면","밑줄 긋고 싶은 하루가 되어","우리 이야기는 계속될 거야"],
-      bridge:["닫힌 책 사이에 끼워 둔 향이","다음 페이지를 열게 할 거야"],
-      moodEn:"bookish quiet ballad, paper and ink",
-      reelHook:"다시 펴는 책의 한 문장이 향이 되었습니다"
     }
   };
 
@@ -1020,10 +980,6 @@
     return EMOTIONS[best || "book"];
   }
 
-  function fmt(s, map){
-    return s.replace(/\{(\w+)\}/g, function(_, k){ return map[k] !== undefined ? map[k] : ""; });
-  }
-
   /* 받침에 따라 조사를 고릅니다 */
   function josa(word, withBatchim, withoutBatchim){
     var w = String(word).trim();
@@ -1088,52 +1044,17 @@
       "— Happily Ever · 도서조향전문지도사 수정 드림"
     ].join("\n");
 
-    /* 노래 */
-    var map = { n:n, w:noteWord, i0:scent.lyricImg[0], i1:scent.lyricImg[1], i2:scent.lyricImg[2], book:bookLine || "그날의 문장", emo:emo.label };
-    var verse = emo.verse.map(function(l){ return fmt(l, map); }).join("\n");
-    var chorus = emo.chorus.map(function(l){ return fmt(l, map); }).join("\n");
-    var bridge = emo.bridge.map(function(l){ return fmt(l, map); }).join("\n");
-
-    var lyricsText = "[1절]\n" + verse + "\n\n[후렴]\n" + chorus + "\n\n[브릿지]\n" + bridge + "\n\n[아웃트로]\n" +
-      "Happily ever, " + n + "의 계절\n" + scent.lyricImg[2] + " 곁에 마음을 접어 두고\n" + "…happily ever after";
-
-    var sunoText = "[Style]\n" + scent.styleEn + ", " + emo.moodEn + "\n" +
-      "Korean female vocal, breathy and intimate · felt piano, nylon guitar, soft strings swell in chorus · lo-fi vinyl warmth · 72 BPM · 58-62 seconds · hopeful ending\n\n" +
-      "[Structure]\nIntro 6s · Verse 1 (16s) · Chorus (18s) · Bridge (10s) · Chorus short (10s) · Outro tag (6s)\n\n" +
-      "[Lyrics]\n" + lyricsText + "\n\n" +
-      "[Mood keywords]\n" + emo.phrase + " / " + scent.tag + " / " + (bookLine || "paper and ink");
-
-    /* 릴스 컷 */
-    var cuts = [
-      { t:"0-3초", shot:"봉투 · 책갈피 클로즈업", act:"손끝으로 봉투를 뜯는 장면, 종이 소리만 남깁니다.", sub:"「" + emo.reelHook + "」" },
-      { t:"3-8초", shot:"편지지 위 손글씨", act:"사연의 첫 문장이 쓰여 있는 편지지 위로 햇살이 지나갑니다.", sub:"“" + frag + "”" },
-      { t:"8-14초", shot:"시향지 &amp; 향", act:"책갈피 시향지에 향을 한 번 뿌리고, 코끝에 가까이 대는 클로즈업.", sub:chapterNo + " " + chapterTitle },
-      { t:"14-22초", shot:"노트 피라미드 · 슬로모", act:"향이 피어오르는 슬로모션 위로 탑→미들→베이스 자막이 차례로 올라옵니다.", sub:top[0] + " → " + mid[0] + " → " + base[0] },
-      { t:"22-30초", shot:"창가 실루엣 &amp; QR", act:"창가에 앉은 실루엣, 화면 한쪽에 노래 QR이 살짝 보입니다.", sub:"이 향에는 1분짜리 노래가 함께 옵니다 · @hosudaeng.zip" }
-    ];
-
-    var reelsText = cuts.map(function(c, i){
-      return "CUT " + (i+1) + " · " + c.t + "\n" +
-        "화면: " + c.shot.replace(/&amp;/g,"&") + "\n" +
-        "연출: " + c.act + "\n" +
-        "자막: " + c.sub;
-    }).join("\n\n") +
-      "\n\n[촬영 팁]\n" +
-      "- 조명은 창가 자연광 하나만. 그램 계열보단 아이보리 톤이 편지지에 잘 맞습니다.\n" +
-      "- 손이 나오는 컷은 손톱을 정리하고, 반지는 하나만.\n" +
-      "- 소리는 종이 바스락 소리와 노래 후렴만. 자막은 24pt 이상, 한 컷에 한 줄.\n" +
-      "- 마지막 컷에 프로필 태그와 저장 유도 문구를 고정 노출하세요.";
-
     var summary = "이름/애칭: " + n + "\n" +
       "추천 챕터: " + chapterNo + " " + chapterTitle + "\n" +
       "향 분위기: " + scent.name + "\n" +
       "노트: " + top.join(" · ") + " / " + mid.join(" · ") + " / " + base.join(" · ") + "\n" +
+      "향의 멜로디: " + scent.mel.title + "\n" +
       "사연 한 줄: " + frag;
 
     return {
       scent:scent, emotion:emo, name:n, chapterNo:chapterNo, chapterTitle:chapterTitle,
-      top:top, mid:mid, base:base, letterText:letterText, lyricsText:lyricsText, sunoText:sunoText,
-      reelsText:reelsText, cuts:cuts, summary:summary, bookLine:bookLine, dateLine:dateLine, frag:frag
+      top:top, mid:mid, base:base, letterText:letterText, summary:summary,
+      bookLine:bookLine, dateLine:dateLine, frag:frag
     };
   }
 
@@ -1167,14 +1088,7 @@
       return "<p>" + esc(line) + "</p>";
     }).join("");
 
-    $("rLyrics").textContent = r.lyricsText;
-    $("rSuno").textContent = r.sunoText;
-
-    $("rCuts").innerHTML = r.cuts.map(function(c){
-      return '<div class="cut"><div class="t">' + c.t + "</div><div>" +
-        "<b>" + c.shot + "</b><span>" + c.act + "</span><em>자막 · " + esc(c.sub) + "</em></div></div>";
-    }).join("");
-    $("rTip").textContent = "촬영 팁 · 창가 자연광 하나로, 종이 바스락 소리와 후렴만 남기세요. 자막은 한 컷에 한 줄, 24pt 이상.";
+    loadMelody(r.scent);
 
     $("result").hidden = false;
     $("result").scrollIntoView({ behavior:"smooth", block:"start" });
@@ -1233,7 +1147,7 @@
 
   function allText(r){
     return "✉️ Happily Ever 처방\n\n[" + r.chapterNo + " " + r.chapterTitle + "]\n" + r.scent.name + "\n\n" +
-      "— 조향 레터 —\n" + r.letterText + "\n\n— 1분 노래 —\n" + r.lyricsText + "\n\n— Suno 프롬프트 —\n" + r.sunoText + "\n\n— 릴스 대본 —\n" + r.reelsText;
+      "— 조향 레터 —\n" + r.letterText + "\n\n— 향의 멜로디 —\n" + r.scent.mel.title + " (" + r.scent.mel.sub + ")";
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -1293,9 +1207,6 @@
       var kind = btn.getAttribute("data-copy");
       var map = {
         letter:[r.letterText, "조향 레터"],
-        lyrics:[r.lyricsText, "가사"],
-        suno:[r.sunoText, "Suno 프롬프트"],
-        reels:[r.reelsText, "릴스 대본"],
         all:[allText(r), "전체"]
       };
       var item = map[kind];
@@ -1304,22 +1215,104 @@
     });
   });
 
+  /* ---------------- 멜로디 플레이어 ---------------- */
+  var audio = $("melodyAudio"), melodyBox = $("melodyBox"), melodyBtn = $("melodyBtn"), melodyIcon = $("melodyIcon");
+  var melodyFill = $("melodyFill"), melodyKnob = $("melodyKnob"), melodyBar = $("melodyBar");
+  var melodyCur = $("melodyCur"), melodyDur = $("melodyDur"), melodyName = $("melodyName");
+
+  function clock(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function paintMelody(ratio){
+    ratio = Math.max(0, Math.min(1, isFinite(ratio) ? ratio : 0));
+    melodyFill.style.width = (ratio * 100) + "%";
+    melodyKnob.style.left = (ratio * 100) + "%";
+    melodyBar.setAttribute("aria-valuenow", Math.round(ratio * 100));
+  }
+
+  function setPlaying(on){
+    melodyBox.setAttribute("data-playing", on ? "1" : "0");
+    melodyBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    melodyBtn.setAttribute("aria-label", on ? "멜로디 일시정지" : "이 향기의 멜로디 재생");
+    melodyIcon.textContent = on ? "❚❚" : "▶";
+  }
+
+  function loadMelody(scent){
+    var mel = (scent && scent.mel) || SCENTS.woody.mel;
+    var src = "./audio/" + mel.file;
+    if (audio.getAttribute("src") !== src){
+      audio.pause();
+      audio.setAttribute("src", src);
+      paintMelody(0);
+      melodyCur.textContent = "0:00";
+    }
+    melodyDur.textContent = clock(mel.len);
+    melodyName.textContent = mel.title + " · " + mel.sub;
+    setPlaying(false);
+  }
+
+  melodyBtn.addEventListener("click", function(){
+    if (audio.paused){
+      var p = audio.play();
+      if (p && typeof p.catch === "function"){
+        p.catch(function(){
+          setPlaying(false);
+          toast("멜로디를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+        });
+      }
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener("play", function(){ setPlaying(true); });
+  audio.addEventListener("pause", function(){ setPlaying(false); });
+  audio.addEventListener("loadedmetadata", function(){
+    if (isFinite(audio.duration) && audio.duration > 0) melodyDur.textContent = clock(audio.duration);
+  });
+  audio.addEventListener("timeupdate", function(){
+    var d = audio.duration || 0;
+    if (d > 0) paintMelody(audio.currentTime / d);
+    melodyCur.textContent = clock(audio.currentTime);
+  });
+  audio.addEventListener("error", function(){
+    setPlaying(false);
+    toast("멜로디를 불러오지 못했어요.");
+  });
+
+  function seekMelody(e){
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) return;
+    var r = melodyBar.getBoundingClientRect();
+    if (!r.width) return;
+    var x = (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX) - r.left;
+    var ratio = Math.max(0, Math.min(1, x / r.width));
+    audio.currentTime = ratio * d;
+    paintMelody(ratio);
+    melodyCur.textContent = clock(audio.currentTime);
+  }
+  melodyBar.addEventListener("click", seekMelody);
+
   /* CTA + 모달 */
   var modal = $("modal");
   function openModal(kind){
     var r = state.current;
     if (!r) return;
     state.cta = kind;
-    var itemLine = kind === "song"
-      ? "신청 항목: 1분 노래 + 릴스 완성본 제작 의뢰 (9,900원~)"
-      : "신청 항목: 책갈피 시향 샘플 · 출시 알림 신청";
+    var isSample = kind !== "launch";
+    var itemLine = isSample
+      ? "신청 항목: 책갈피 시향 샘플 신청"
+      : "신청 항목: Chapter 01 · 본품 출시 알림 받기";
     var msg = "[해필리에벌 신청]\n" + itemLine + "\n" + r.summary + "\n\n" +
-      (kind === "song"
-        ? "노래 완성본과 릴스 컷 구성을 받고 싶어요. 결제와 일정 안내 부탁드립니다."
-        : "책갈피 시향 샘플이 나오면 알려 주세요. 배송지와 일정 안내 부탁드립니다.") +
+      (isSample
+        ? "책갈피 시향 샘플이 나오면 보내 주세요. 배송지와 일정 안내 부탁드립니다."
+        : "Chapter 01 본품이 출시되면 가장 먼저 알려 주세요.") +
       "\n\n보낸 사람: " + r.name;
     $("mSummary").textContent = msg;
-    $("mTitle").textContent = kind === "song" ? "노래 · 릴스 의뢰 메시지가 준비되었어요" : "시향 샘플 신청 메시지가 준비되었어요";
+    $("mTitle").textContent = isSample ? "시향 샘플 신청 메시지가 준비되었어요" : "본품 출시 알림 신청 메시지가 준비되었어요";
     modal.setAttribute("data-open","1");
     document.body.style.overflow = "hidden";
     modal.dataset.msg = msg;
