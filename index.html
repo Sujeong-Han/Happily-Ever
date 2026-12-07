@@ -39,6 +39,8 @@
     color:var(--ink);
     font-family:var(--sans);
     line-height:1.65;
+    word-break:keep-all;
+    overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
     background-image:
       radial-gradient(circle at 12% 8%, rgba(154,123,86,.10), transparent 42%),
@@ -82,6 +84,13 @@
   }
   .top-cta:hover{background:#332e26}
   @media(min-width:860px){.topnav{display:flex}}
+  @media(max-width:470px){
+    .brand-sub{display:none}
+    .brand-name{font-size:19px}
+    .brand-mark{width:26px;height:26px;font-size:11px}
+    .top-cta{padding:8px 13px;font-size:12px}
+    .topbar-in{padding:10px 0;gap:8px}
+  }
 
   /* ---------- hero ---------- */
   .hero{padding:44px 0 30px;position:relative;overflow:hidden}
